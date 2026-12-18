@@ -37,6 +37,7 @@
 | Tavily | https://github.com/tavily-ai/tavily-mcp | 搜索与网页读取；官方远程 MCP 支持 Bearer；用户自配 |
 | GitHub | https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server | 官方远程 MCP 支持个人访问令牌；实际工具权限取决于账号与令牌 |
 | Notion | https://developers.notion.com/guides/mcp/overview | 官方托管 MCP，通过浏览器 OAuth 授权；预置地址 `https://mcp.notion.com/mcp` |
+| AI/ML API | https://docs.aimlapi.com/quickstart/mcp | 官方托管 MCP（Streamable HTTP），预置地址 `https://mcp.aimlapi.com/mcp`；默认 Bearer API Key，也支持 OAuth；生成、对话、嵌入和 tools_run 由用户自己的 AI/ML API 账户按量计费，模型查询与账户检查免费；用户自配，默认停用 |
 
 元典默认法律端点为 `https://open.chineselaw.com/mcp/law/stream`，案例等可通过自定义连接添加。Tavily 为 `https://mcp.tavily.com/mcp/`，GitHub 为 `https://api.githubcopilot.com/mcp/`。目录中的“官方”表示供应商维护服务，不表示 AI WorkDeck 提供免费额度或承诺双方商业合作。
 

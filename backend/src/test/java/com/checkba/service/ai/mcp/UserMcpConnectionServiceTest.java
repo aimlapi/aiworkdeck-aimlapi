@@ -50,18 +50,37 @@ class UserMcpConnectionServiceTest {
     Map<String, Object> row(String id, Long user) { return service.list(user).stream().filter(c -> id.equals(c.get("id"))).findFirst().orElseThrow(); }
     ToolContext context(String name, Long user) { return new ToolContext(7L, "conversation", user, null, List.of(), Set.of(name)); }
 
+    // 2026-12-18：AI/ML API 预置只指向 mcp.aimlapi.com，默认停用、Bearer；令牌只发往该精确地址，不串到其他预置。
+    @Test void aimlapiPresetIsDisabledBearerAndSendsKeyOnlyToItsExactHost() {
+        var preset = service.presets().stream().filter(p -> "aimlapi".equals(p.id())).findFirst().orElseThrow();
+        assertEquals("https://mcp.aimlapi.com/mcp", preset.url());
+        assertEquals("mcp.aimlapi.com", java.net.URI.create(preset.url()).getHost());
+        assertEquals("bearer", preset.authType());
+        assertFalse(preset.supportsOfficial());
+        assertEquals(false, row("aimlapi", 8L).get("enabled"));
+        assertEquals("streamable-http", row("aimlapi", 8L).get("transport"));
+        assertTrue(service.bindings(8L).isEmpty()); verifyNoInteractions(http);
+
+        service.save(8L, "aimlapi", new UserMcpConnectionService.Update(null, null, null, "aiml-synthetic-key"));
+        service.save(8L, "tavily", new UserMcpConnectionService.Update(null, null, null, "tavily-synthetic-key"));
+        service.test(8L, "aimlapi"); service.test(8L, "tavily");
+        verify(http).listTools(eq("https://mcp.aimlapi.com/mcp"), eq("aiml-synthetic-key"), any());
+        verify(http, never()).listTools(argThat(u -> !"https://mcp.aimlapi.com/mcp".equals(u)), eq("aiml-synthetic-key"), any());
+        verify(http, never()).listTools(eq("https://mcp.aimlapi.com/mcp"), eq("tavily-synthetic-key"), any());
+        assertFalse(store.values().stream().anyMatch(s -> s.contains("aiml-synthetic-key")));
+    }
     @Test void offlineCrudAndWriteOnlyEncryptionAndUserAccountIsolation() {
-        assertEquals(6, service.list(8L).size()); verifyNoInteractions(http);
+        assertEquals(7, service.list(8L).size()); verifyNoInteractions(http);
         assertThrows(PluginMcpException.class, () -> service.save(8L, "custom-forged", new UserMcpConnectionService.Update("forged", "https://example.com", null, null)));
         String id = custom();
         assertFalse(store.values().stream().anyMatch(s -> s.contains("alice-token")));
         assertFalse(new ObjectMapper().valueToTree(service.list(8L)).toString().contains("alice-token"));
         assertFalse((boolean) row(id, 8L).get("enabled"));
-        assertEquals(6, service.list(9L).size());
+        assertEquals(7, service.list(9L).size());
         when(account.accountFingerprintOrNull()).thenReturn("account-B");
-        assertEquals(6, service.list(8L).size());
+        assertEquals(7, service.list(8L).size());
         when(account.accountFingerprintOrNull()).thenReturn("account-A");
-        service.delete(8L, id); assertEquals(6, service.list(8L).size());
+        service.delete(8L, id); assertEquals(7, service.list(8L).size());
         verifyNoInteractions(http);
     }
     @Test void queuedMutationsFromAnOldAccountAreRejectedBeforeWriting() {
@@ -80,7 +99,7 @@ class UserMcpConnectionServiceTest {
             assertEquals(409, failure.status()); assertEquals("account_changed", failure.code());
         }
         assertEquals(before, store);
-        assertEquals(6, service.list(8L).size());
+        assertEquals(7, service.list(8L).size());
         when(account.accountFingerprintOrNull()).thenReturn("account-A");
         assertEquals(true, row(id, 8L).get("enabled"));
     }

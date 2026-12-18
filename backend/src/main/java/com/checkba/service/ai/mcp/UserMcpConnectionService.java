@@ -53,7 +53,10 @@ public class UserMcpConnectionService {
             new Preset("yuandian", LangText.of("元典", "Yuandian"), "https://open.chineselaw.com/mcp/law/stream", "https://open.chineselaw.com/llms-full.txt", false),
             new Preset("tavily", "Tavily", "https://mcp.tavily.com/mcp/", "https://github.com/tavily-ai/tavily-mcp", false),
             new Preset("github", "GitHub", "https://api.githubcopilot.com/mcp/", "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server", false),
-            new Preset("notion", "Notion", "https://mcp.notion.com/mcp", "https://developers.notion.com/docs/get-started-with-mcp", false, "oauth2"));
+            new Preset("notion", "Notion", "https://mcp.notion.com/mcp", "https://developers.notion.com/docs/get-started-with-mcp", false, "oauth2"),
+            // 2026-12-18：AI/ML API 官方远程 MCP（Streamable HTTP），默认 Bearer（aimlapi.com/app/keys 的 API Key），也可在高级设置改用 OAuth。
+            // 与其他预置一样默认停用；生成、对话、嵌入和 tools_run 按用户自己的 AI/ML API 账户计费，模型查询与账户检查免费。
+            new Preset("aimlapi", "AI/ML API", "https://mcp.aimlapi.com/mcp", "https://docs.aimlapi.com/quickstart/mcp", false));
     }
     public record RemoteTool(String name, String description, Map<String, Object> inputSchema) {}
     public record Options(String authType, String command, List<String> args, String cwd, Integer timeoutSeconds,

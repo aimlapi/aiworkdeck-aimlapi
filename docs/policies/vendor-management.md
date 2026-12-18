@@ -58,7 +58,7 @@
 
 - 模型文件下载：ModelScope、hf-mirror.com / HuggingFace（只请求模型名与文件名）。
 - 文档编辑器引擎：`cdn.zetaoffice.net`。【待确认】是否在 PRIVACY 中声明。
-- 用户自行启用的插件与 MCP 服务（腾讯会议 CLI、包晴天、元典、Tavily、GitHub/Gitee、Notion 等）：接收方由插件或用户配置决定，AWD 不对其处理行为负责（PRIVACY 第二节）。
+- 用户自行启用的插件与 MCP 服务（腾讯会议 CLI、包晴天、元典、Tavily、GitHub/Gitee、Notion、AI/ML API 等）：接收方由插件或用户配置决定，AWD 不对其处理行为负责（PRIVACY 第二节）。
 
 ### 6. 软件供应链中的发版服务
 

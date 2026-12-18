@@ -49,7 +49,7 @@ class UserMcpAdvancedConnectionTest {
 
     @Test void unsavedOAuthPresetIsListableWithRealOAuthService() {
         ReflectionTestUtils.setField(service, "oauth", new UserMcpOAuthService(credentials, ""));
-        assertEquals(6, service.list(8L).size());
+        assertEquals(7, service.list(8L).size());
         assertEquals(false, ((Map<?, ?>) row("notion").get("oauthStatus")).get("connected"));
     }
     @Test void realConfiguredStdioServiceReachesAiInvocationAndTerminates() throws Exception {
